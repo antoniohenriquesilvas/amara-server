@@ -123,7 +123,7 @@ async def start_session(body: dict):
             raise HTTPException(r.status_code, f"LiveAvatar error: {r.text}")
 
         data  = r.json()
-        token = data.get("data", {}).get("token") or data.get("token")
+        token = (data.get("data", {}).get("token") or data.get("data", {}).get("session_token") or data.get("token") or data.get("session_token"))
         if not token:
             raise HTTPException(500, f"Sem token na resposta: {json.dumps(data)[:200]}")
 
